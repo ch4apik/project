@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Музыкальный поиск</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Музыкальный поиск</h1>
+
+    <form method="post" class="search-form">
+        <input
+            type="text"
+            name="query"
+            placeholder="Введите название трека или исполнителя"
+            value="{{ query }}"
+            required
+        >
+        <button type="submit">Поиск</button>
+    </form>
+
+    {% if query and not tracks %}
+        <p>По запросу "<b>{{ query }}</b>" ничего не найдено.</p>
+    {% endif %}
+
+    {% for track in tracks %}
+        <div class="track">
+            <img src="{{ track.album.cover_medium }}" alt="Обложка">
+            <div class="info">
+                <h3>{{ track.title }}</h3>
+                <p>Исполнитель: {{ track.artist.name }}</p>
+                <p>Альбом: {{ track.album.title }}</p>
+
+                {% if track.preview %}
+                    <audio controls>
+                        <source src="{{ track.preview }}" type="audio/mpeg">
+                    </audio>
+                {% else %}
+                    <p>Фрагмент недоступен</p>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+</div>
+</body>
+</html>
